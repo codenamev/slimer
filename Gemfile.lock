@@ -2,7 +2,9 @@ PATH
   remote: .
   specs:
     slimer (0.1.2)
+      base64
       rack (>= 2, < 4)
+      rack-session
       rake (~> 13.0)
       sequel (>= 5.40)
       sidekiq (>= 6.1)
@@ -10,58 +12,95 @@ PATH
 GEM
   remote: https://rubygems.org/
   specs:
-    ast (2.4.2)
-    connection_pool (2.2.5)
-    gem-release (2.2.2)
-    minitest (5.15.0)
+    ast (2.4.3)
+    base64 (0.3.0)
+    bigdecimal (4.1.4)
+    connection_pool (3.0.3)
+    drb (2.3.2)
+    gem-release (2.2.4)
+    json (3.3.2)
+    language_server-protocol (3.17.0.6)
+    lint_roller (1.1.0)
+    logger (1.7.0)
+    minitest (6.1.0)
+      drb (~> 2.0)
+      prism (>= 1.5, < 3)
+    minitest-mock (5.27.0)
     minitest-stub-const (0.6)
-    parallel (1.22.1)
-    parser (3.1.1.0)
+    parallel (2.3.1)
+    parser (3.3.14.0)
       ast (~> 2.4.1)
-    rack (2.2.6.2)
-    rack-test (1.1.0)
-      rack (>= 1.0, < 3)
+      racc
+    prism (2.3.0-aarch64-linux-gnu)
+    prism (2.3.0-x86_64-darwin)
+    prism (2.3.0-x86_64-linux-gnu)
+    racc (1.8.1)
+    rack (3.2.9)
+    rack-session (2.1.2)
+      base64 (>= 0.1.0)
+      rack (>= 3.0.0)
+    rack-test (2.3.0)
+      rack (>= 1.3)
     rainbow (3.1.1)
-    rake (13.0.6)
-    redis (4.6.0)
-    regexp_parser (2.2.1)
-    rexml (3.2.5)
-    rubocop (1.26.1)
-      parallel (~> 1.10)
-      parser (>= 3.1.0.0)
+    rake (13.4.2)
+    redis-client (0.32.0)
+      connection_pool
+    regexp_parser (2.14.1)
+    rubocop (1.93.0)
+      json (>= 2.3)
+      language_server-protocol (~> 3.17.0.2)
+      lint_roller (~> 1.1.0)
+      parallel (>= 1.10)
+      parser (>= 3.3.0.2)
       rainbow (>= 2.2.2, < 4.0)
-      regexp_parser (>= 1.8, < 3.0)
-      rexml
-      rubocop-ast (>= 1.16.0, < 2.0)
+      regexp_parser (>= 2.11.3, < 3.0)
+      rubocop-ast (>= 1.54.0, < 2.0)
       ruby-progressbar (~> 1.7)
-      unicode-display_width (>= 1.4.0, < 3.0)
-    rubocop-ast (1.16.0)
-      parser (>= 3.1.1.0)
-    rubocop-minitest (0.18.0)
-      rubocop (>= 0.90, < 2.0)
-    rubocop-performance (1.13.3)
-      rubocop (>= 1.7.0, < 2.0)
-      rubocop-ast (>= 0.4.0)
-    rubocop-rake (0.6.0)
-      rubocop (~> 1.0)
-    rubocop-rspec (2.9.0)
-      rubocop (~> 1.19)
-    ruby-progressbar (1.11.0)
-    sequel (5.54.0)
-    sidekiq (6.4.1)
-      connection_pool (>= 2.2.2)
-      rack (~> 2.0)
-      redis (>= 4.2.0)
-    sqlite3 (1.4.2)
-    unicode-display_width (2.1.0)
+      unicode-display_width (>= 2.4.0, < 4.0)
+    rubocop-ast (1.54.0)
+      ast (~> 2.4)
+      parser (>= 3.3.7.2)
+      prism (>= 1.7)
+      racc
+    rubocop-minitest (0.42.1)
+      lint_roller (~> 1.1)
+      rubocop (>= 1.89.0, < 2.0)
+      rubocop-ast (>= 1.38.0, < 2.0)
+    rubocop-performance (1.27.0)
+      lint_roller (~> 1.1)
+      rubocop (>= 1.89.0, < 2.0)
+      rubocop-ast (>= 1.47.1, < 2.0)
+    rubocop-rake (0.7.1)
+      lint_roller (~> 1.1)
+      rubocop (>= 1.72.1)
+    rubocop-rspec (3.11.0)
+      lint_roller (~> 1.1)
+      rubocop (~> 1.92)
+    ruby-progressbar (1.13.0)
+    sequel (5.111.1)
+      bigdecimal
+    sidekiq (8.1.8)
+      connection_pool (>= 3.0.0)
+      json (>= 2.16.0)
+      logger (>= 1.7.0)
+      rack (>= 3.2.0)
+      redis-client (>= 0.29.0)
+    sqlite3 (2.12.0-aarch64-linux-gnu)
+    sqlite3 (2.12.0-x86_64-darwin)
+    sqlite3 (2.12.0-x86_64-linux-gnu)
+    unicode-display_width (3.3.0)
+      unicode-emoji (~> 4.3)
+    unicode-emoji (4.3.0)
 
 PLATFORMS
+  aarch64-linux
   x86_64-darwin-21
   x86_64-linux
 
 DEPENDENCIES
   gem-release
   minitest
+  minitest-mock
   minitest-stub-const
   rack-test
   rainbow (>= 3.1.0)
@@ -75,4 +114,4 @@ DEPENDENCIES
   sqlite3
 
 BUNDLED WITH
-   2.3.7
+   2.6.9
